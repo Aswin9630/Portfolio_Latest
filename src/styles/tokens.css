@@ -1,0 +1,58 @@
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #090908;
+  --color-bg-soft: #11100e;
+  --color-surface: rgb(25 23 19 / 82%);
+  --color-surface-strong: #1c1914;
+  --color-surface-input: #15130f;
+  --color-text: #f4eee3;
+  --color-text-secondary: #c8c0b2;
+  --color-text-muted: #999184;
+  --color-accent: #eab84f;
+  --color-accent-strong: #f7cb69;
+  --color-accent-deep: #a96d13;
+  --color-accent-soft: rgb(234 184 79 / 12%);
+  --color-border: rgb(212 163 67 / 36%);
+  --color-border-subtle: rgb(244 238 227 / 12%);
+  --shadow-card: 0 18px 48px rgb(0 0 0 / 30%), inset 0 1px rgb(255 255 255 / 3%);
+  --shadow-accent: 0 0 32px rgb(234 184 79 / 12%);
+  --gradient-gold: linear-gradient(115deg, #f8d77b 0%, #d99b2f 52%, #9a5e10 100%);
+  --gradient-page: radial-gradient(ellipse at 50% 0%, rgb(137 91 29 / 11%), transparent 48%);
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --space-section: clamp(4.5rem, 9vw, 8rem);
+  --space-content: clamp(1rem, 3vw, 2rem);
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+  --radius-pill: 999px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #faf5eb;
+  --color-bg-soft: #f4ead9;
+  --color-surface: rgb(255 252 246 / 88%);
+  --color-surface-strong: #fffaf0;
+  --color-surface-input: #fffdf9;
+  --color-text: #21190f;
+  --color-text-secondary: #514537;
+  --color-text-muted: #796c5b;
+  --color-accent: #a86a08;
+  --color-accent-strong: #c47d0c;
+  --color-accent-deep: #764600;
+  --color-accent-soft: rgb(196 125 12 / 10%);
+  --color-border: rgb(184 124 31 / 34%);
+  --color-border-subtle: rgb(83 59 28 / 12%);
+  --shadow-card: 0 16px 42px rgb(100 68 24 / 10%), inset 0 1px #fff;
+  --shadow-accent: 0 0 30px rgb(214 158 64 / 13%);
+  --gradient-gold: linear-gradient(115deg, #f3d58f 0%, #d49a39 52%, #a5660a 100%);
+  --gradient-page: radial-gradient(ellipse at 50% 0%, rgb(238 203 140 / 24%), transparent 52%);
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --space-section: clamp(4.5rem, 9vw, 8rem);
+  --space-content: clamp(1rem, 3vw, 2rem);
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+  --radius-pill: 999px;
+}

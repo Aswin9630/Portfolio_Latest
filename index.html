@@ -4,7 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AswinKrishna</title>
+    <meta name="theme-color" content="#0a0908" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('portfolio-theme')
+          const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          const theme = saved === 'dark' || saved === 'light' ? saved : systemDark ? 'dark' : 'light'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme
+        } catch {
+          document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+      })()
+    </script>
+    <title>Aswin Krishna | Software Developer</title>
   </head>
   <body>
     <div id="root"></div>
