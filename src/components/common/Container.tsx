@@ -1,6 +1,10 @@
 import type { HTMLAttributes } from 'react'
 import { cn } from '../../utils/cn'
 
-export function Container({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('container-shell', className)} {...props} />
+interface ContainerProps extends HTMLAttributes<HTMLDivElement> {
+  size?: 'default' | 'wide'
+}
+
+export function Container({ size = 'default', className, ...props }: ContainerProps) {
+  return <div className={cn('container-shell', size === 'wide' && 'container-shell--wide', className)} {...props} />
 }

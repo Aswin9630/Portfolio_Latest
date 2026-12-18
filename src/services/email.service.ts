@@ -1,4 +1,3 @@
-import emailjs from '@emailjs/browser'
 import type { ContactFormValues } from '../schemas/contact.schema'
 
 const COOLDOWN_MS = 30_000
@@ -43,6 +42,7 @@ export async function sendContactMessage(values: Pick<ContactFormValues, 'name' 
 
   requestInFlight = true
   try {
+    const { default: emailjs } = await import('@emailjs/browser')
     const response = await emailjs.send(
       VITE_EMAILJS_SERVICE_ID.trim(),
       VITE_EMAILJS_TEMPLATE_ID.trim(),

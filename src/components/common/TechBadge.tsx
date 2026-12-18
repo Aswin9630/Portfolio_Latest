@@ -1,12 +1,13 @@
-import type { CSSProperties, HTMLAttributes } from 'react'
+import { createElement, type CSSProperties, type HTMLAttributes } from 'react'
 import { cn } from '../../utils/cn'
 import { getTechnologyColor, getTechnologyIcon } from '../../utils/iconRegistry'
 
 interface TechBadgeProps extends HTMLAttributes<HTMLSpanElement> {
   name: string
+  layout?: 'inline' | 'stacked'
 }
 
-export function TechBadge({ name, className, ...props }: TechBadgeProps) {
+export function TechBadge({ name, layout = 'inline', className, ...props }: TechBadgeProps) {
   const Icon = getTechnologyIcon(name)
   const color = getTechnologyColor(name)
   const style = {
@@ -15,9 +16,9 @@ export function TechBadge({ name, className, ...props }: TechBadgeProps) {
   } as CSSProperties
 
   return (
-    <span className={cn('tech-badge', className)} data-technology={name} {...props} style={style}>
-      {Icon && <Icon size={16} aria-hidden="true" />}
-      {name}
+    <span className={cn('tech-badge', `tech-badge--${layout}`, className)} data-technology={name} {...props} style={style}>
+      {Icon && createElement(Icon, { size: 18, 'aria-hidden': true })}
+      <span className="tech-badge__label">{name}</span>
     </span>
   )
 }

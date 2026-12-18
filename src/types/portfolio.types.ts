@@ -82,12 +82,18 @@ export interface ProjectItem {
   repositories: ProjectRepository[]
   image: string
   imageAlt: string
+  imageType: 'illustration' | 'screenshot'
+  imageWidth: number
+  imageHeight: number
   imageFallbackIcon: string
 }
 
 export interface EducationItem {
   institution: string
   icon: string
+  illustration: string
+  illustrationWidth: number
+  illustrationHeight: number
   qualification: string
   specialization?: string
   location: string
@@ -109,6 +115,17 @@ export interface AboutContent {
     paragraphs: string[]
   }
   closingQuote: string
+  illustrations: {
+    study: string
+    studyWidth: number
+    studyHeight: number
+    careerTransition: string
+    careerTransitionWidth: number
+    careerTransitionHeight: number
+    purpose: string
+    purposeWidth: number
+    purposeHeight: number
+  }
 }
 
 export interface ContactContent {

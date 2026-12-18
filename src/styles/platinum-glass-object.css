@@ -1,0 +1,40 @@
+.platinum-glass-object {
+  position: relative;
+  z-index: 5;
+  height: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.platinum-glass-object svg {
+  position: absolute;
+  top: 0;
+  left: var(--glass-object-x);
+  display: block;
+  width: clamp(7rem, 12vw, 12rem);
+  height: auto;
+  transform: translate(-50%, -50%) rotate(var(--glass-object-rotation));
+  overflow: visible;
+  filter: drop-shadow(0 14px 16px rgb(47 53 65 / 17%));
+}
+
+.platinum-glass-object--projects-education {
+  --glass-object-x: 24%;
+  --glass-object-rotation: -5deg;
+}
+
+.platinum-glass-object--education-about {
+  --glass-object-x: 76%;
+  --glass-object-rotation: 5deg;
+}
+
+.platinum-glass-object--about-contact {
+  --glass-object-x: 36%;
+  --glass-object-rotation: -3deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .platinum-glass-object svg {
+    transform: translate(-50%, -50%);
+  }
+}

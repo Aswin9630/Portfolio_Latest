@@ -5,8 +5,9 @@
   min-height: 0;
   padding: clamp(4rem, 7vw, 6rem) clamp(1rem, 4vw, 4rem);
   background:
-    radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--color-accent) 7%, transparent), transparent 42%),
-    var(--color-bg);
+    radial-gradient(ellipse at 50% 48%, rgb(255 255 255 / 82%), transparent 51%),
+    radial-gradient(ellipse at 50% 90%, rgb(188 194 204 / 16%), transparent 55%),
+    var(--gradient-page);
 }
 
 .skills-depth__inner {
@@ -29,7 +30,7 @@
   justify-content: center;
   gap: 0.85rem;
   margin: 0 0 0.55rem;
-  color: var(--color-accent-strong);
+  color: var(--color-text-accent);
   font-size: 0.76rem;
   font-weight: 650;
   letter-spacing: 0.3em;
@@ -39,8 +40,7 @@
 .skills-depth__eyebrow span {
   width: clamp(2rem, 5vw, 4rem);
   height: 1px;
-  background: var(--gradient-gold);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  background: var(--gradient-metallic-edge);
 }
 
 .skills-depth__heading h2 {
@@ -113,42 +113,98 @@
 }
 
 .skills-depth__technologies {
-  display: grid;
-  width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(clamp(5rem, 9vw, 7.4rem), 1fr));
-  align-items: start;
-  justify-items: center;
-  gap: clamp(1rem, 2.6vw, 2.4rem) clamp(0.4rem, 1.3vw, 1.2rem);
+  display: flex;
+  width: min(100%, 78rem);
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(0.65rem, 1.25vw, 1.15rem);
   margin-inline: auto;
 }
 
-.skills-depth__technology {
+.skills-depth__technology.tech-badge {
+  position: relative;
+  isolation: isolate;
   display: flex;
   width: 100%;
-  min-height: 6.4rem;
+  min-width: 0;
+  flex: 0 0 var(--skills-object-width, clamp(7rem, 9vw, 8.5rem));
+  max-width: 100%;
+  min-height: clamp(8rem, 9.5vw, 9.2rem);
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  gap: 0.6rem;
-  padding: 0.3rem 0.2rem;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--color-text-secondary);
-  font-size: clamp(0.78rem, 1.05vw, 0.94rem);
-  line-height: 1.35;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.7rem 0.5rem;
+  border: 1px solid rgb(255 255 255 / 92%);
+  border-radius: clamp(1.1rem, 1.6vw, 1.55rem);
+  background: var(--gradient-polished-chrome);
+  box-shadow:
+    0 6px 0 rgb(132 139 151 / 70%),
+    0 10px 18px rgb(47 53 65 / 17%),
+    var(--shadow-metallic-edge);
+  color: var(--color-text);
+  font-size: clamp(0.78rem, 0.95vw, 0.94rem);
+  font-weight: 600;
+  line-height: 1.28;
   text-align: center;
   text-wrap: balance;
   overflow-wrap: anywhere;
   white-space: normal;
 }
 
+.skills-depth__technology.tech-badge::before,
+.skills-depth__technology.tech-badge::after {
+  position: absolute;
+  pointer-events: none;
+  content: '';
+}
+
+.skills-depth__technology.tech-badge::before {
+  z-index: -2;
+  inset: 3px;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    var(--color-platinum-dark),
+    var(--color-platinum-highlight) 28%,
+    var(--color-platinum-shadow) 100%
+  );
+  box-shadow: inset 0 1px rgb(255 255 255 / 85%);
+  transform: translateY(5px);
+}
+
+.skills-depth__technology.tech-badge::after {
+  z-index: -1;
+  inset: 2px;
+  border: 1px solid rgb(255 255 255 / 78%);
+  border-radius: calc(clamp(1.1rem, 1.6vw, 1.55rem) - 2px);
+  background:
+    linear-gradient(145deg, rgb(255 255 255 / 86%), transparent 42%),
+    radial-gradient(ellipse at 84% 12%, rgb(255 255 255 / 88%), transparent 40%),
+    linear-gradient(155deg, var(--color-surface) 0%, var(--color-surface-raised) 58%, var(--color-page-secondary) 100%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 98%),
+    inset 0 -1px 2px rgb(115 123 137 / 15%);
+}
+
+.skills-depth__technology.tech-badge > svg,
+.skills-depth__technology.tech-badge > .tech-badge__label {
+  position: relative;
+  z-index: 1;
+}
+
 .skills-depth__technology svg {
-  width: clamp(2.5rem, 4.4vw, 3.7rem);
-  height: clamp(2.5rem, 4.4vw, 3.7rem);
+  width: clamp(2.8rem, 4.1vw, 3.8rem);
+  height: clamp(2.8rem, 4.1vw, 3.8rem);
   flex: 0 0 auto;
   color: var(--skill-brand-color, var(--color-accent-strong));
-  filter: drop-shadow(0 4px 12px color-mix(in srgb, currentColor 18%, transparent));
+  filter: drop-shadow(0 2px 1px rgb(255 255 255 / 78%)) drop-shadow(0 3px 3px rgb(42 48 60 / 20%));
+}
+
+.skills-depth__technology .tech-badge__label {
+  max-width: 100%;
+  text-shadow: 0 1px rgb(255 255 255 / 85%);
 }
 
 :root[data-theme='light'] .skills-depth__technology[data-technology='GitHub'] svg {
@@ -174,8 +230,13 @@
   width: min(68vw, 58rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 13%, transparent), transparent 68%);
-  opacity: 0.66;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-platinum-highlight) 72%, transparent),
+    color-mix(in srgb, var(--color-platinum-mid) 8%, transparent) 38%,
+    transparent 70%
+  );
+  opacity: 0.74;
   transform: translate(-50%, -50%);
 }
 
@@ -187,14 +248,15 @@
   height: auto;
   overflow: visible;
   fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 0.9;
-  opacity: 0.22;
+  stroke: var(--color-platinum-shadow);
+  stroke-width: 0.75;
+  opacity: 0.2;
   transform: translate(-50%, -50%);
 }
 
 .skills-depth__rings circle:nth-child(even) {
-  opacity: 0.48;
+  opacity: 0.56;
+  stroke: var(--color-reflective-edge);
   stroke-dasharray: 1.5 5;
 }
 
@@ -270,13 +332,13 @@
 
 .skills-depth--pinned .skills-depth__technologies {
   width: min(100%, 78rem);
-  grid-template-columns: repeat(auto-fit, minmax(clamp(5.2rem, 9vw, 8rem), 1fr));
-  gap: clamp(1.15rem, 2.8vw, 2.6rem) clamp(0.5rem, 1.5vw, 1.4rem);
+  --skills-object-width: clamp(7rem, 9vw, 8.5rem);
+  gap: clamp(0.65rem, 1.25vw, 1.15rem);
 }
 
 .skills-depth--pinned .skills-depth__technology {
-  min-height: clamp(5.8rem, 12vh, 7.5rem);
-  gap: 0.6rem;
+  min-height: clamp(8rem, 9.5vw, 9.2rem);
+  gap: 0.55rem;
   font-size: clamp(0.76rem, 1.05vw, 0.94rem);
 }
 
@@ -286,23 +348,29 @@
 }
 
 @media (min-width: 761px) and (max-width: 1024px) {
+  .skills-depth__technologies {
+    --skills-object-width: clamp(5.2rem, 9vw, 6.25rem);
+    gap: 0.55rem;
+  }
+
   .skills-depth--pinned {
     padding-inline: 1.25rem;
   }
 
   .skills-depth--pinned .skills-depth__technologies {
-    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
-    gap: 1rem 0.4rem;
+    --skills-object-width: clamp(5.2rem, 9vw, 6.25rem);
+    gap: 0.55rem;
   }
 
   .skills-depth--pinned .skills-depth__technology {
-    min-height: 5.4rem;
-    font-size: 0.78rem;
+    min-height: 6.9rem;
+    padding-inline: 0.35rem;
+    font-size: 0.75rem;
   }
 
   .skills-depth--pinned .skills-depth__technology svg {
-    width: clamp(2.35rem, 5vw, 3rem);
-    height: clamp(2.35rem, 5vw, 3rem);
+    width: clamp(2.35rem, 4.8vw, 2.9rem);
+    height: clamp(2.35rem, 4.8vw, 2.9rem);
   }
 }
 
@@ -394,21 +462,83 @@
   }
 
   .skills-depth__technologies {
-    grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
-    gap: 1rem 0.45rem;
-    justify-items: stretch;
+    --skills-object-width: clamp(3.75rem, 17vw, 4.75rem);
+    gap: clamp(0.65rem, 2vw, 0.9rem);
   }
 
-  .skills-depth__technology {
-    min-height: 5.25rem;
-    gap: 0.45rem;
-    padding-inline: 0.15rem;
-    font-size: clamp(0.74rem, 3vw, 0.86rem);
+  .skills-depth__technologies[data-count='6'] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: center;
+  }
+
+  .skills-depth__technologies[data-count='3'] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: center;
+  }
+
+  .skills-depth__technologies[data-count='4'] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, min(8rem, 36vw)));
+    justify-content: center;
+  }
+
+  .skills-depth__technologies[data-count='7'] {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .skills-depth__technologies[data-count='7'] > :nth-child(1),
+  .skills-depth__technologies[data-count='7'] > :nth-child(2),
+  .skills-depth__technologies[data-count='7'] > :nth-child(3),
+  .skills-depth__technologies[data-count='7'] > :nth-child(4),
+  .skills-depth__technologies[data-count='7'] > :nth-child(5),
+  .skills-depth__technologies[data-count='7'] > :nth-child(6),
+  .skills-depth__technologies[data-count='7'] > :nth-child(7) {
+    grid-column: span 2;
+  }
+
+  .skills-depth__technologies[data-count='7'] > :nth-child(5) {
+    grid-column: 2 / span 2;
+  }
+
+  .skills-depth__technologies[data-count='7'] > :nth-child(6) {
+    grid-column: 4 / span 2;
+  }
+
+  .skills-depth__technologies[data-count='7'] > :nth-child(7) {
+    grid-column: 6 / span 2;
+  }
+
+  .skills-depth__technologies[data-count='4'] .skills-depth__technology {
+    min-height: clamp(7rem, 30vw, 8rem);
+  }
+
+  .skills-depth__technology.tech-badge {
+    min-height: clamp(5.25rem, 23vw, 6.25rem);
+    gap: 0.35rem;
+    padding: 0.55rem 0.28rem;
+    border-radius: 1rem;
+    box-shadow:
+      0 4px 0 rgb(132 139 151 / 68%),
+      0 7px 12px rgb(47 53 65 / 15%),
+      var(--shadow-metallic-edge);
+    font-size: clamp(0.67rem, 2.9vw, 0.74rem);
+    line-height: 1.22;
+  }
+
+  .skills-depth__technology.tech-badge::before {
+    transform: translateY(4px);
+  }
+
+  .skills-depth__technology.tech-badge::after {
+    border-radius: calc(1rem - 2px);
   }
 
   .skills-depth__technology svg {
-    width: clamp(2rem, 8vw, 2.55rem);
-    height: clamp(2rem, 8vw, 2.55rem);
+    width: clamp(1.65rem, 7.5vw, 2rem);
+    height: clamp(1.65rem, 7.5vw, 2rem);
   }
 
   .skills-depth__rings {
@@ -420,7 +550,7 @@
   .skills-depth__ambient-glow {
     top: 18rem;
     width: 100vw;
-    opacity: 0.32;
+    opacity: 0.42;
   }
 
   .skills-depth--pinned {
@@ -460,12 +590,12 @@
 
   .skills-depth--pinned .skills-depth__chapter-heading {
     gap: 0.25rem;
-    margin-bottom: 1.05rem;
+    margin-bottom: 0.7rem;
     text-align: center;
   }
 
   .skills-depth--pinned .skills-depth__layer-content {
-    transform: translateY(clamp(1.75rem, 6vh, 3rem));
+    transform: translateY(clamp(-5rem, -8vh, -2rem));
   }
 
   .skills-depth--pinned .skills-depth__chapter {
@@ -481,21 +611,20 @@
 
   .skills-depth--pinned .skills-depth__technologies {
     width: 100%;
-    grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr));
-    gap: clamp(0.35rem, 1.5vh, 0.7rem) 0.3rem;
+    gap: clamp(0.65rem, 2vw, 0.9rem);
   }
 
   .skills-depth--pinned .skills-depth__technology {
-    min-height: 4.25rem;
-    gap: 0.25rem;
-    padding: 0.1rem;
-    font-size: clamp(0.63rem, 2.8vw, 0.76rem);
-    line-height: 1.18;
+    min-height: clamp(5.25rem, 23vw, 6.25rem);
+    gap: 0.35rem;
+    padding: 0.55rem 0.28rem;
+    font-size: clamp(0.67rem, 2.9vw, 0.74rem);
+    line-height: 1.22;
   }
 
   .skills-depth--pinned .skills-depth__technology svg {
-    width: clamp(1.75rem, 7vw, 2.1rem);
-    height: clamp(1.75rem, 7vw, 2.1rem);
+    width: clamp(1.65rem, 7.5vw, 2rem);
+    height: clamp(1.65rem, 7.5vw, 2rem);
   }
 
 }
@@ -523,19 +652,63 @@
   }
 
   .skills-depth--pinned .skills-depth__technologies {
-    grid-template-columns: repeat(auto-fit, minmax(3.6rem, 1fr));
-    gap: 0.2rem;
+    --skills-object-width: clamp(3.75rem, 17vw, 4.75rem);
+    gap: 0.6rem;
   }
 
   .skills-depth--pinned .skills-depth__technology {
-    min-height: 3.25rem;
-    gap: 0.15rem;
-    font-size: 0.59rem;
+    min-height: 5rem;
+    gap: 0.25rem;
+    padding: 0.45rem 0.2rem;
+    font-size: 0.67rem;
   }
 
   .skills-depth--pinned .skills-depth__technology svg {
     width: 1.55rem;
     height: 1.55rem;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 480px) {
+  .skills-depth--pinned .skills-depth__layer {
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 0.35rem 0 0;
+  }
+
+  .skills-depth--pinned .skills-depth__layer-content {
+    width: 100%;
+    transform: none;
+  }
+
+  .skills-depth--pinned .skills-depth__chapter-heading {
+    margin-bottom: 0.4rem;
+  }
+
+  .skills-depth--pinned .skills-depth__chapter-heading h3 {
+    font-size: 1.05rem;
+    line-height: 1.08;
+  }
+
+  .skills-depth--pinned .skills-depth__technologies {
+    gap: 0.35rem;
+  }
+
+  .skills-depth--pinned .skills-depth__technology {
+    min-height: 4.6rem;
+    gap: 0.2rem;
+    padding: 0.35rem 0.15rem;
+    font-size: 0.65rem;
+    line-height: 1.12;
+  }
+
+  .skills-depth--pinned .skills-depth__technologies[data-count='4'] .skills-depth__technology {
+    min-height: 4.8rem;
+  }
+
+  .skills-depth--pinned .skills-depth__technology svg {
+    width: 1.4rem;
+    height: 1.4rem;
   }
 }
 

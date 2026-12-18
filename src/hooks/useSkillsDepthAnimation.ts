@@ -129,7 +129,7 @@ export function useSkillsDepthAnimation({ sectionRef, categoryCount }: SkillsDep
       // Refresh after the pin class and timeline have both reached the DOM.
       // Refreshing synchronously here can cache a stale start when another
       // pinned/revealed section is also initializing in the same React commit.
-      let refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh())
+      const refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh())
       return () => {
         cancelAnimationFrame(refreshFrame)
         scrollTrigger.kill()

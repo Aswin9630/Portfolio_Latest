@@ -2,23 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/webp" href="/favicon.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0908" />
+    <meta name="theme-color" content="#f2f3f7" />
+    <meta name="description" content="Aswin Krishna is a software developer with 2 years of startup experience, building scalable digital products and solving real-world business problems." />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aswin Krishna | Software Developer" />
+    <meta property="og:description" content="Software developer with startup experience building scalable digital products and solving real-world business problems." />
     <script>
       (() => {
-        try {
-          const saved = localStorage.getItem('portfolio-theme')
-          const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-          const theme = saved === 'dark' || saved === 'light' ? saved : systemDark ? 'dark' : 'light'
-          document.documentElement.dataset.theme = theme
-          document.documentElement.style.colorScheme = theme
-        } catch {
-          document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-        }
+        document.documentElement.dataset.theme = 'light'
+        document.documentElement.style.colorScheme = 'light'
       })()
     </script>
     <title>Aswin Krishna | Software Developer</title>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Person","name":"Aswin Krishna","jobTitle":"Software Developer","sameAs":["https://github.com/Aswin9630","https://www.linkedin.com/in/aswinkrishna005","https://leetcode.com/u/Aswin_Krishna","https://namastedev.com/aswinkrishna005"]}
+    </script>
   </head>
   <body>
     <div id="root"></div>

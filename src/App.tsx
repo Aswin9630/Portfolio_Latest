@@ -10,6 +10,7 @@ import { Projects } from './sections/Projects'
 import { Education } from './sections/Education'
 import { About } from './sections/About'
 import { Contact } from './sections/Contact'
+import { PlatinumGlassObject } from './components/common/PlatinumGlassObject'
 
 function PortfolioShell() {
   const sections = [
@@ -28,8 +29,11 @@ function PortfolioShell() {
         <Experience />
         <Skills />
         <Projects />
+        <PlatinumGlassObject placement="projects-education" />
         <Education />
+        <PlatinumGlassObject placement="education-about" />
         <About />
+        <PlatinumGlassObject placement="about-contact" />
         <Contact />
         {sections.slice(1).filter(({ id }) => !['experience', 'skills', 'projects', 'education', 'about', 'contact'].includes(id)).map((section) => (
           <SectionPlaceholder key={section.id} {...section} />

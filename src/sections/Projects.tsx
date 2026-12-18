@@ -2,10 +2,11 @@ import { useRef } from 'react'
 import { ProjectCard } from '../components/common/ProjectCard'
 import { portfolioData } from '../data/portfolio.data'
 import { useSectionReveals } from '../hooks/useSectionReveals'
+import '../styles/projects.css'
 
 const projectsReveals = [
   { selector: '.projects-section__heading' },
-  { selector: '.project-card__visual', y: 18 },
+  { selector: '.project-card__visual', y: 18, scale: 0.985 },
   { selector: '.project-card__body', y: 18 },
 ] as const
 

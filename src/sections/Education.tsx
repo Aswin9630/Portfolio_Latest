@@ -1,12 +1,12 @@
 import { useRef } from 'react'
-import { GraduationCap } from 'lucide-react'
-import { EducationCard } from '../components/common/EducationCard'
 import { portfolioData } from '../data/portfolio.data'
+import { EducationCard } from '../components/common/EducationCard'
 import { useSectionReveals } from '../hooks/useSectionReveals'
+import '../styles/education.css'
 
 const educationReveals = [
   { selector: '.education-section__heading' },
-  { selector: '.education-timeline__item', trigger: '.education-timeline', stagger: 0.12, y: 22 },
+  { selector: '[data-education-card]', trigger: '.education-timeline', stagger: 0.12, y: 22, scale: 0.985 },
 ] as const
 
 export function Education() {
@@ -20,18 +20,14 @@ export function Education() {
       <div className="education-section__inner">
         <header className="education-section__heading">
           <p className="education-section__eyebrow"><span />Education<span /></p>
-          <h2 id="education-title">My <span>Education</span></h2>
+          <h2 id="education-title">{educationSection.heading}</h2>
           <p className="education-section__subtitle">{educationSection.subtitle}</p>
         </header>
 
         <div className="education-timeline">
-          <span className="education-timeline__rail" aria-hidden="true" />
-          <span className="education-timeline__start" aria-hidden="true"><GraduationCap /></span>
-          {education.map((item) => (
-            <div className="education-timeline__item" key={item.institution}>
-              <span className="education-timeline__node" aria-hidden="true" />
-              <EducationCard education={item} />
-            </div>
+          <span className="education-timeline__wire" aria-hidden="true" />
+          {education.map((item, index) => (
+            <EducationCard education={item} index={index} key={item.institution} />
           ))}
         </div>
       </div>
