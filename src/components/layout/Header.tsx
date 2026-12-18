@@ -11,10 +11,8 @@ import {
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { AKLogo } from '../common/AKLogo'
 import { ResumeButton } from '../common/ResumeButton'
-import { ThemeToggle } from '../common/ThemeToggle'
-import { useTheme } from '../../context/ThemeContext'
 import { portfolioData } from '../../data/portfolio.data'
-import { scrollToPortfolioTarget } from '../animations/ScrollRuntime'
+import { scrollToPortfolioTarget } from '../../utils/portfolioScroll'
 
 const navigationIcons = [
   BriefcaseBusiness,
@@ -26,7 +24,6 @@ const navigationIcons = [
 ]
 
 export function Header() {
-  const { theme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeHref, setActiveHref] = useState<string | null>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
@@ -114,7 +111,7 @@ export function Header() {
   }
 
   return (
-    <header className={`site-header site-header--${theme}`} data-site-header>
+    <header className="site-header site-header--light" data-site-header>
       <div className="site-header__bar">
         <AKLogo onActivate={handleLogo} />
 
@@ -138,9 +135,7 @@ export function Header() {
         </nav>
 
         <div className="site-header__actions">
-          <ResumeButton />
-          <span className="site-header__divider" aria-hidden="true" />
-          <ThemeToggle />
+          <ResumeButton compact />
           <button
             ref={menuButtonRef}
             type="button"

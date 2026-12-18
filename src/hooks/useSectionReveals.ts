@@ -10,6 +10,8 @@ export interface SectionRevealGroup {
   trigger?: string
   stagger?: number
   y?: number
+  scale?: number
+  duration?: number
 }
 
 /** Animate in-view elements without hiding content in CSS or changing document flow. */
@@ -23,7 +25,7 @@ export function useSectionReveals(
 
     const motion = gsap.matchMedia()
     motion.add('(prefers-reduced-motion: no-preference)', () => {
-      groups.forEach(({ selector, trigger, stagger, y = 20 }) => {
+      groups.forEach(({ selector, trigger, stagger, y = 20, scale, duration = 0.62 }) => {
         const targets = Array.from(scope.querySelectorAll<HTMLElement>(selector))
         if (targets.length === 0) return
         const triggerElement = trigger ? scope.querySelector<HTMLElement>(trigger) : undefined
@@ -37,7 +39,8 @@ export function useSectionReveals(
           gsap.from(targets, {
             autoAlpha: 0,
             y,
-            duration: 0.62,
+            ...(scale === undefined ? {} : { scale }),
+            duration,
             ease: 'power2.out',
             stagger,
             clearProps: 'opacity,visibility,transform',
@@ -50,7 +53,8 @@ export function useSectionReveals(
           gsap.from(target, {
             autoAlpha: 0,
             y,
-            duration: 0.62,
+            ...(scale === undefined ? {} : { scale }),
+            duration,
             ease: 'power2.out',
             clearProps: 'opacity,visibility,transform',
             scrollTrigger: { ...scrollTrigger, trigger: target },

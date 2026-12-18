@@ -13,6 +13,7 @@ dist-ssr
 *.local
 .env
 design_references
+platinum_design_references
 
 # Editor directories and files
 .vscode/*

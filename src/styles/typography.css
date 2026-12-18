@@ -1,0 +1,137 @@
+:root {
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-feature-settings: 'kern', 'liga';
+}
+
+html,
+body {
+  font-family: var(--font-body);
+}
+
+button,
+input,
+textarea,
+select,
+.site-nav__link,
+[data-sonner-toaster],
+[data-sonner-toast] {
+  font-family: var(--font-body);
+}
+
+.site-nav__link {
+  font-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);
+}
+
+.section-heading__eyebrow,
+.platinum-hero__role,
+.experience-card__period,
+.skills-depth__eyebrow,
+.skills-depth__chapter,
+.projects-section .projects-section__eyebrow,
+.education-section .education-section__eyebrow,
+.about-section__eyebrow,
+.contact-section__eyebrow {
+  font-family: var(--font-technical);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-technical);
+}
+
+.platinum-hero__role,
+.platinum-hero__identity-role {
+  font-size: clamp(0.6875rem, 0.67rem + 0.14vw, 0.8125rem);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.experience-card__header h3,
+.projects-section .project-card__header h3,
+.contact-section__details h3,
+.contact-section .contact-form__heading h3 {
+  font-family: var(--font-body);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.025em;
+}
+
+.experience-card__period {
+  font-size: clamp(0.6875rem, 0.66rem + 0.12vw, 0.8125rem);
+  letter-spacing: 0.035em;
+}
+
+.experience-card__role,
+.experience-card__location,
+.experience-card__summary,
+.experience-card__responsibilities,
+.tech-badge__label,
+.contact-detail__copy strong {
+  font-family: var(--font-body);
+}
+
+.skills-depth__chapter,
+.skills-depth--pinned .skills-depth__chapter {
+  font-size: clamp(0.6875rem, 0.66rem + 0.08vw, 0.75rem);
+  letter-spacing: 0.18em;
+}
+
+.projects-section .project-card__metrics strong.text-platinum {
+  font-family: var(--font-body);
+  font-size: clamp(1.625rem, 2.8vw, 3rem);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: var(--weight-extrabold);
+  line-height: 1;
+}
+
+.about-quote blockquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.text-platinum {
+  color: #343c48;
+  background-image: linear-gradient(
+    175deg,
+    #242a33 0%,
+    #414a57 22%,
+    #65707e 40%,
+    #788391 48%,
+    #515b69 54%,
+    #343c48 78%,
+    #171923 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .text-platinum {
+    background: none;
+    color: #343c48;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media (forced-colors: active) {
+  .text-platinum {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media print {
+  .text-platinum {
+    background: none;
+    color: #171923;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-nav__link {
+    font-size: 0.9375rem;
+  }
+}

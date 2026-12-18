@@ -16,7 +16,7 @@ export function SkillDepthLayer({ category, index }: SkillDepthLayerProps) {
           <p className="skills-depth__chapter">Chapter {String(index + 1).padStart(2, '0')}</p>
           <h3 id={headingId}>{category.name}</h3>
         </header>
-        <div className="skills-depth__technologies" role="list" aria-label={`${category.name} technologies`}>
+        <div className="skills-depth__technologies" data-count={category.items.length} role="list" aria-label={`${category.name} technologies`}>
           {category.items.map((technology) => (
             <TechBadge
               className="skills-depth__technology"

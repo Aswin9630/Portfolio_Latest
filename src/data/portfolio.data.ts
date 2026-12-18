@@ -1,9 +1,19 @@
 ﻿import type { PortfolioData } from '../types/portfolio.types'
 
+import techTribeIllustration from '../assets/images/decorative/project-techtribe-network.webp'
+import nextStayIllustration from '../assets/images/decorative/project-nextstay-hotel.webp'
+
+import jainUniversityIllustration from '../assets/images/decorative/education-jain-university.webp'
+import sreeKrishnaIllustration from '../assets/images/decorative/education-sree-krishna.webp'
+import nilgiriSchoolIllustration from '../assets/images/decorative/education-nilgiri-school.webp'
+import aboutStudyIllustration from '../assets/images/decorative/about-late-night-study.webp'
+import aboutCareerIllustration from '../assets/images/decorative/about-career-transition.webp'
+import aboutPurposeIllustration from '../assets/images/decorative/about-what-drives-me.webp'
+
 // Eager Vite URL imports keep these production assets fingerprinted in dev and production builds.
 // The approved files should resolve here once present in the workspace.
 const productionProfileImages = import.meta.glob<string>(
-  '../assets/images/profiles/{myImgBlack,myImgWhite}.png',
+  '../assets/images/profiles/{myImgBlack,myImgWhite}.webp',
   { eager: true, import: 'default', query: '?url' },
 )
 
@@ -15,14 +25,6 @@ const socialUrls = {
 }
 const contactEmail = 'aswinkrishna005@gmail.com'
 
-// TODO(temp): Replace these previews when the owner supplies actual project screenshots.
-const temporaryProjectAssets = {
-  techTribePreview:
-    'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1280&h=800&q=80',
-  nextStayPreview:
-    'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1280&h=800&q=80',
-}
-
 export const portfolioData: PortfolioData = {
   personal: {
     name: 'Aswin Krishna',
@@ -32,8 +34,8 @@ export const portfolioData: PortfolioData = {
     heroIntroduction:
       '2+ years of startup experience, building products from 0 to 1 and solving real-world business problems.',
     profileImages: {
-      dark: productionProfileImages['../assets/images/profiles/myImgBlack.png'] ?? null,
-      light: productionProfileImages['../assets/images/profiles/myImgWhite.png'] ?? null,
+      dark: productionProfileImages['../assets/images/profiles/myImgBlack.webp'] ?? null,
+      light: productionProfileImages['../assets/images/profiles/myImgWhite.webp'] ?? null,
     },
     resumeUrl: `${import.meta.env.BASE_URL}resume/AswinKrishna_Resume.pdf`,
     resumeFilename: 'AswinKrishna_Resume.pdf',
@@ -147,8 +149,11 @@ export const portfolioData: PortfolioData = {
           { label: 'Frontend', url: 'https://github.com/Aswin9630/TechTribe-Frontend' },
           { label: 'Backend', url: 'https://github.com/Aswin9630/TechTribe-Backend' },
         ],
-        image: temporaryProjectAssets.techTribePreview,
-        imageAlt: 'Temporary networking and collaboration project preview',
+        image: techTribeIllustration,
+        imageAlt: 'Decorative Platinum sculpture representing developer networking and collaboration',
+        imageType: 'illustration',
+        imageWidth: 1254,
+        imageHeight: 1254,
         imageFallbackIcon: 'networking',
       },
       {
@@ -172,8 +177,11 @@ export const portfolioData: PortfolioData = {
         repositories: [
           { label: 'GitHub', url: 'https://github.com/Aswin9630/Booking' },
         ],
-        image: temporaryProjectAssets.nextStayPreview,
-        imageAlt: 'Temporary hotel booking project preview',
+        image: nextStayIllustration,
+        imageAlt: 'Decorative Platinum sculpture representing hotel discovery and reservations',
+        imageType: 'illustration',
+        imageWidth: 1254,
+        imageHeight: 1254,
         imageFallbackIcon: 'hotel',
       },
     ],
@@ -182,6 +190,9 @@ export const portfolioData: PortfolioData = {
     {
       institution: 'Jain (Deemed-to-be University)',
       icon: 'university',
+      illustration: jainUniversityIllustration,
+      illustrationWidth: 1254,
+      illustrationHeight: 1254,
       qualification: 'Bachelor of Commerce (B.Com)',
       location: 'Bengaluru, Karnataka',
       cgpa: '8.4/10',
@@ -189,6 +200,9 @@ export const portfolioData: PortfolioData = {
     {
       institution: 'Sree Krishna Higher Secondary School',
       icon: 'school',
+      illustration: sreeKrishnaIllustration,
+      illustrationWidth: 1254,
+      illustrationHeight: 1254,
       qualification: 'Plus Two',
       specialization: 'Computer Science',
       location: 'Palakkad, Kerala',
@@ -197,6 +211,9 @@ export const portfolioData: PortfolioData = {
     {
       institution: 'Nilgiri Public School (CBSE)',
       icon: 'school',
+      illustration: nilgiriSchoolIllustration,
+      illustrationWidth: 1254,
+      illustrationHeight: 1254,
       qualification: '10th',
       location: 'Palakkad, Kerala',
       cgpa: '8.6/10',
@@ -234,6 +251,17 @@ export const portfolioData: PortfolioData = {
     },
     closingQuote:
       'I started by learning how to build applications. Today, I help businesses build their vision.',
+    illustrations: {
+      study: aboutStudyIllustration,
+      studyWidth: 1536,
+      studyHeight: 1024,
+      careerTransition: aboutCareerIllustration,
+      careerTransitionWidth: 1254,
+      careerTransitionHeight: 1254,
+      purpose: aboutPurposeIllustration,
+      purposeWidth: 1254,
+      purposeHeight: 1254,
+    },
   },
   contact: {
     heading: 'Get in Touch',

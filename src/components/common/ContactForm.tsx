@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm, type SubmitErrorHandler } from 'react-hook-form'
 import { LoaderCircle, Mail, MessageCircle, Send, UserRound } from 'lucide-react'
@@ -71,12 +71,16 @@ export function ContactForm() {
     toast.error(message)
   }
 
+  const onFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+    void handleSubmit(onSubmit, onInvalid)(event)
+  }
+
   const fieldNames = ['name', 'email', 'message'] as const
   const fieldIcons = [UserRound, Mail, MessageCircle] as const
   const placeholders = [contact.fieldPlaceholders.name, contact.fieldPlaceholders.email, contact.fieldPlaceholders.message]
 
   return (
-    <form className="contact-form" noValidate onSubmit={handleSubmit(onSubmit, onInvalid)}>
+    <form className="contact-form" noValidate aria-busy={isSubmitting} onSubmit={onFormSubmit}>
       <div className="contact-form__honeypot" aria-hidden="true">
         <label htmlFor="contact-extra-field">Leave this field empty</label>
         <input id="contact-extra-field" type="text" tabIndex={-1} autoComplete="new-password" {...register('extraField')} />
@@ -105,6 +109,8 @@ export function ContactForm() {
                   id={inputId}
                   placeholder={placeholders[index]}
                   rows={5}
+                  required
+                  aria-required="true"
                   aria-invalid={Boolean(error)}
                   aria-describedby={error ? errorId : undefined}
                   {...register(name)}
@@ -114,6 +120,8 @@ export function ContactForm() {
                   id={inputId}
                   type={name === 'email' ? 'email' : 'text'}
                   autoComplete={name === 'email' ? 'email' : 'name'}
+                  required
+                  aria-required="true"
                   placeholder={placeholders[index]}
                   aria-invalid={Boolean(error)}
                   aria-describedby={error ? errorId : undefined}

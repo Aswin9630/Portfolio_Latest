@@ -1,14 +1,14 @@
 import { useRef } from 'react'
-import { Code2, Lightbulb, Sprout, TrendingUp } from 'lucide-react'
+import { Code2, Lightbulb, TrendingUp } from 'lucide-react'
 import { AboutPanel } from '../components/common/AboutPanel'
 import { portfolioData } from '../data/portfolio.data'
 import { useSectionReveals } from '../hooks/useSectionReveals'
+import '../styles/about.css'
 
 const aboutReveals = [
   { selector: '.about-section__heading' },
-  { selector: '.about-copy p' },
-  { selector: '.about-career-timeline__step' },
-  { selector: '.about-drives__item' },
+  { selector: '.about-panel', stagger: 0.12, y: 18 },
+  { selector: '.about-panel__visual img', stagger: 0.08, y: 8, scale: 0.975 },
   { selector: '.about-quote', y: 16 },
 ] as const
 
@@ -40,6 +40,10 @@ export function About() {
             className="about-panel--story"
             heading={about.bioHeading}
             icon={<Code2 />}
+            illustration={about.illustrations.study}
+            illustrationWidth={about.illustrations.studyWidth}
+            illustrationHeight={about.illustrations.studyHeight}
+            illustrationClassName="about-panel__visual--study"
           >
             <div className="about-copy">
               {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -50,14 +54,14 @@ export function About() {
             className="about-panel--career"
             heading={about.careerTransition.heading}
             icon={<TrendingUp />}
+            illustration={about.illustrations.careerTransition}
+            illustrationWidth={about.illustrations.careerTransitionWidth}
+            illustrationHeight={about.illustrations.careerTransitionHeight}
+            illustrationClassName="about-panel__visual--career"
           >
-            <div className="about-career-timeline">
-              <span className="about-career-timeline__rail" aria-hidden="true" />
+            <div className="about-copy">
               {about.careerTransition.paragraphs.map((paragraph) => (
-                <p className="about-career-timeline__step" key={paragraph}>
-                  <span className="about-career-timeline__node" aria-hidden="true" />
-                  {paragraph}
-                </p>
+                <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
           </AboutPanel>
@@ -66,22 +70,21 @@ export function About() {
             className="about-panel--drives"
             heading={about.whatDrivesMe.heading}
             icon={<Lightbulb />}
+            illustration={about.illustrations.purpose}
+            illustrationWidth={about.illustrations.purposeWidth}
+            illustrationHeight={about.illustrations.purposeHeight}
+            illustrationClassName="about-panel__visual--purpose"
           >
-            <div className="about-drives">
-              {about.whatDrivesMe.paragraphs.map((paragraph, index) => (
-                <p className="about-drives__item" key={paragraph}>
-                  <span aria-hidden="true">{index === 0 ? <Lightbulb /> : <Sprout />}</span>
-                  {paragraph}
-                </p>
-              ))}
+            <div className="about-copy">
+              {about.whatDrivesMe.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
           </AboutPanel>
         </div>
 
         <figure className="about-quote">
-          <span className="about-quote__mark" aria-hidden="true">“</span>
+          <span className="about-quote__mark" aria-hidden="true">&ldquo;</span>
           <blockquote>{about.closingQuote}</blockquote>
-          <span className="about-quote__mark" aria-hidden="true">”</span>
+          <span className="about-quote__mark" aria-hidden="true">&rdquo;</span>
         </figure>
       </div>
     </section>
